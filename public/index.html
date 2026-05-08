@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetOneCall - Audio Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Debug Toggle Button -->
+    <button id="debugToggle" style="position: fixed; top: 10px; right: 10px; z-index: 9999; padding: 5px 10px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        🐛 Debug
+    </button>
+
+    <div class="container">
+        <h1>🎙️ MeetOneCall</h1>
+        <p>Random Audio Chat</p>
+        
+        <div id="status">Initializing...</div>
+        
+        <div id="stats">
+            <span>🟢 Online: <b id="onlineCount">0</b></span>
+        </div>
+        
+        <button id="mainButton" class="call-btn">🎤 Start Random Call</button>
+        
+        <!-- Ring Interface -->
+        <div id="ringInterface" style="display:none;">
+            <div class="ring-animation">📞</div>
+            <h3>Incoming Call!</h3>
+            <p>Someone wants to talk</p>
+            <div id="ringTimer" class="timer">⏰ 20s</div>
+            <div class="ring-buttons">
+                <button id="pickUpBtn" class="pickup-btn">✅ Pick Up</button>
+                <button id="declineBtn" class="decline-btn">❌ Decline</button>
+            </div>
+        </div>
+        
+        <!-- Call Interface -->
+        <div id="callInterface" style="display:none;">
+            <audio id="remoteAudio" autoplay playsinline controls></audio>
+            <div id="callDuration">0:00</div>
+            <div class="call-status">
+                <div class="audio-indicator">🔊 Audio Active</div>
+            </div>
+            <div class="controls">
+                <button id="muteBtn" class="control-btn">🎤 Mute</button>
+                <button id="skipBtn" class="control-btn">⏭️ Next</button>
+                <button id="endCallBtn" class="control-btn end">❌ End</button>
+            </div>
+            <div id="typingIndicator"></div>
+        </div>
+        
+        <!-- Chat -->
+        <div id="chatBox" style="display:none;">
+            <div id="messages"></div>
+            <input type="text" id="messageInput" placeholder="Type a message...">
+        </div>
+    </div>
+
+    <!-- Debug Panel -->
+    <div id="debugPanel" style="display:none; position: fixed; bottom: 0; left: 0; right: 0; height: 300px; background: #1e1e1e; color: #00ff00; font-family: 'Courier New', monospace; font-size: 12px; overflow-y: auto; padding: 10px; z-index: 9998; border-top: 2px solid #00ff00;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <strong>🔍 Real-time Debug Log</strong>
+            <div>
+                <button onclick="clearDebugLog()" style="background: #333; color: white; border: none; padding: 2px 8px; cursor: pointer; margin-right: 5px;">Clear</button>
+                <button onclick="toggleAutoScroll()" style="background: #333; color: white; border: none; padding: 2px 8px; cursor: pointer;">Auto-scroll: ON</button>
+            </div>
+        </div>
+        <div id="debugLog"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="webrtc.js"></script>
+    <script src="debug.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

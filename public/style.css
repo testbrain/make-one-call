@@ -1,0 +1,84 @@
+/* Ring Interface */
+#ringInterface {
+    margin: 2rem 0;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.ring-animation {
+    font-size: 4rem;
+    animation: ring 0.5s ease-in-out infinite;
+}
+
+@keyframes ring {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+
+#ringInterface h3 {
+    color: #333;
+    margin: 1rem 0;
+    font-size: 1.5rem;
+}
+
+#ringInterface p {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.timer {
+    font-size: 1.2rem;
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.ring-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.pickup-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: pulse-green 1.5s infinite;
+}
+
+.pickup-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    50% { box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.decline-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.decline-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
